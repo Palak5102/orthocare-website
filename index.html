@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orthocare - Trusted Orthopedic Equipment</title>
+
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        destructive: {
+                            DEFAULT: "hsl(var(--destructive))",
+                            foreground: "hsl(var(--destructive-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(var(--accent))",
+                            foreground: "hsl(var(--accent-foreground))",
+                        },
+                        popover: {
+                            DEFAULT: "hsl(var(--popover))",
+                            foreground: "hsl(var(--popover-foreground))",
+                        },
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .backdrop-blur { backdrop-filter: blur(8px); }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
+        <div class="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToSection('hero')">
+                <div class="bg-red-600 p-1.5 rounded-lg">
+                    <i data-lucide="heart-pulse" class="h-6 w-6 text-white"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight">Orthocare</span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium hover:text-red-600 transition-colors">About</a>
+                <a href="#products" class="text-sm font-medium hover:text-red-600 transition-colors">Products</a>
+                <a href="#features" class="text-sm font-medium hover:text-red-600 transition-colors">Why Us</a>
+                <a href="#contact" class="text-sm font-medium hover:text-red-600 transition-colors">Contact</a>
+                <a href="tel:+918700586753" class="bg-red-600 hover:bg-red-700 text-white shadow-sm inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2">
+                    <i data-lucide="phone" class="mr-2 h-4 w-4"></i> Call Now
+                </a>
+            </div>
+
+            <!-- Mobile Nav Toggle -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 w-10">
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t bg-white absolute w-full left-0 top-16 shadow-lg p-4 flex flex-col gap-4">
+            <a href="#about" class="text-lg font-medium hover:text-red-600" onclick="toggleMenu()">About</a>
+            <a href="#products" class="text-lg font-medium hover:text-red-600" onclick="toggleMenu()">Products</a>
+            <a href="#features" class="text-lg font-medium hover:text-red-600" onclick="toggleMenu()">Why Us</a>
+            <a href="#contact" class="text-lg font-medium hover:text-red-600" onclick="toggleMenu()">Contact</a>
+            <a href="tel:+918700586753" class="bg-red-600 hover:bg-red-700 text-white w-full h-10 inline-flex items-center justify-center rounded-md font-medium">
+                <i data-lucide="phone" class="mr-2 h-4 w-4"></i> Call Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="py-10 md:py-14 lg:py-16 bg-white overflow-hidden">
+        <div class="container px-4 md:px-6 mx-auto">
+            <div class="grid gap-6 lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="flex flex-col justify-center space-y-4">
+                    <div class="inline-flex items-center rounded-full border border-red-200 bg-red-50 px-3 py-1 text-sm text-red-800 w-fit">
+                        <i data-lucide="map-pin" class="mr-1 h-3 w-3"></i>
+                        Serving Indirapuram & Ghaziabad
+                    </div>
+                    <h1 class="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-slate-900">
+                        Trusted Orthopedic & <span class="text-red-600">Mobility Equipment</span>
+                    </h1>
+                    <p class="max-w-[600px] text-slate-600 md:text-xl">
+                        Premium quality wheelchairs, walkers, walking sticks, and patient care essentials. We help you regain your independence with comfort and care.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 min-[400px]:flex-row">
+                        <a href="tel:+918700586753" class="bg-red-600 hover:bg-red-700 text-white inline-flex items-center justify-center rounded-md text-base font-medium h-11 px-8">
+                            <i data-lucide="phone" class="mr-2 h-5 w-5"></i> Call Now
+                       <a 
+  href="https://www.google.com/maps/dir/?api=1&destination=UG-18+Amrapali+Green+Vaibhav+Khand+Indirapuram+Ghaziabad"
+  target="_blank"
+  class="border border-slate-200 text-slate-900 hover:bg-slate-50 inline-flex items-center justify-center rounded-md text-base font-medium h-11 px-8"
+>
+  <i data-lucide="navigation" class="mr-2 h-5 w-5"></i>  Visit Store
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 text-sm text-slate-500 pt-4">
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle-2" class="mr-1 h-4 w-4 text-green-600"></i> 
+                            Certified Products
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle-2" class="mr-1 h-4 w-4 text-green-600"></i> 
+                            Home Delivery
+                        </div>
+                    </div>
+                </div>
+                <div class="mx-auto lg:order-last">
+                    <div class="relative rounded-xl bg-slate-100 p-2 ring-1 ring-slate-200/50 shadow-xl">
+                        <img
+                            alt="Medical Mobility Equipment"
+                            class="relative z-10 rounded-lg object-cover w-full h-auto aspect-[4/3]"
+                            src="https://images.pexels.com/photos/33101004/pexels-photo-33101004.jpeg"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-slate-50 border-y border-slate-100">
+        <div class="container px-4 md:px-6 mx-auto">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-slate-900">About Orthocare</h2>
+                <div class="h-1 w-20 bg-red-600 mx-auto rounded-full"></div>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    We are Indirapuram's most trusted provider of orthopedic and rehabilitation equipment. 
+                    Our mission is simple: to improve the quality of life for the elderly, patients recovering from surgery, 
+                    and individuals with mobility challenges. We focus on durability, comfort, and affordability, 
+                    ensuring every family gets the support they need.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 md:py-24 bg-white">
+        <div class="container px-4 md:px-6 mx-auto">
+            <div class="text-center mb-12 space-y-2">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Our Products</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">
+                    Explore our wide range of medical-grade mobility aids and patient support equipment.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+               
+		<!-- Product 1 -->
+                <div class="group rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-all duration-300 border-slate-200 overflow-hidden">
+                    <div class="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1619618691037-751d1e6c9ad1?auto=format&fit=crop&q=80&w=800" alt="Standard Wheelchair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold text-slate-700 shadow-sm">In Stock</div>
+                    </div>
+                    <div class="p-6 pt-0 mt-4">
+                        <h3 class="text-xl font-bold group-hover:text-red-600 transition-colors">Standard Wheelchair</h3>
+                        <p class="text-sm text-slate-600 mt-2">Durable steel frame manual wheelchair with comfortable seating and brakes.</p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button 
+  type="button"
+  onclick="prefillProduct('Standard Wheelchair')"
+  class="w-full border border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 hover:border-red-300 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 transition-all rounded-md h-10 px-4 py-2 text-sm font-medium">
+  Enquire Now
+</button>
+
+
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-all duration-300 border-slate-200 overflow-hidden">
+                    <div class="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/20164975/pexels-photo-20164975.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Adjustable Walker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold text-slate-700 shadow-sm">In Stock</div>
+                    </div>
+                    <div class="p-6 pt-0 mt-4">
+                        <h3 class="text-xl font-bold group-hover:text-red-600 transition-colors">Adjustable Walker</h3>
+                        <p class="text-sm text-slate-600 mt-2">Lightweight aluminum walker with height adjustment and folding mechanism.</p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button 
+  type="button"
+  onclick="prefillProduct('Adjustable Walker')"
+  class="w-full border border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 hover:border-red-300 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 transition-all rounded-md h-10 px-4 py-2 text-sm font-medium">
+  Enquire Now
+</button>
+
+
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-all duration-300 border-slate-200 overflow-hidden">
+                    <div class="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/7188916/pexels-photo-7188916.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Orthopedic Walking Stick" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold text-slate-700 shadow-sm">In Stock</div>
+                    </div>
+                    <div class="p-6 pt-0 mt-4">
+                        <h3 class="text-xl font-bold group-hover:text-red-600 transition-colors">Orthopedic Walking Stick</h3>
+                        <p class="text-sm text-slate-600 mt-2">Ergonomic handle walking stick for added stability and support.</p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button 
+  type="button"
+  onclick="prefillProduct('Orthopedic Walking Stick')"
+  class="w-full border border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 hover:border-red-300 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 transition-all rounded-md h-10 px-4 py-2 text-sm font-medium">
+  Enquire Now
+</button>
+
+
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-all duration-300 border-slate-200 overflow-hidden">
+                    <div class="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+                        <img src="https://m.media-amazon.com/images/I/61IFspEJ7CL.jpg"
+  alt="3-in-1 Folding Commode Chair with Bucket"
+  class="w-full aspect-[4/3] object-cover rounded-lg">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold text-slate-700 shadow-sm">In Stock</div>
+                    </div>
+                    <div class="p-6 pt-0 mt-4">
+                        <h3 class="text-xl font-bold group-hover:text-red-600 transition-colors">Commode Chair</h3>
+                        <p class="text-sm text-slate-600 mt-2">Hygenic and sturdy commode chair with removable pot.</p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button 
+  type="button"
+  onclick="prefillProduct('Commode Chair')"
+  class="w-full border border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 hover:border-red-300 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 transition-all rounded-md h-10 px-4 py-2 text-sm font-medium">
+  Enquire Now
+</button>
+
+
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="group rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-all duration-300 border-slate-200 overflow-hidden">
+                    <div class="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.pexels.com/photos/7710989/pexels-photo-7710989.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Knee Brace Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold text-slate-700 shadow-sm">In Stock</div>
+                    </div>
+                    <div class="p-6 pt-0 mt-4">
+                        <h3 class="text-xl font-bold group-hover:text-red-600 transition-colors">Knee Brace Support</h3>
+                        <p class="text-sm text-slate-600 mt-2">Medical grade knee support for injury recovery and pain relief.</p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button 
+  type="button"
+  onclick="prefillProduct('Knee Brace Support')"
+  class="w-full border border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 hover:border-red-300 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 transition-all rounded-md h-10 px-4 py-2 text-sm font-medium">
+  Enquire Now
+</button>
+
+
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="group rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-all duration-300 border-slate-200 overflow-hidden">
+                    <div class="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=800" alt="Foldable Power Wheelchair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold text-slate-700 shadow-sm">In Stock</div>
+                    </div>
+                    <div class="p-6 pt-0 mt-4">
+                        <h3 class="text-xl font-bold group-hover:text-red-600 transition-colors">Patient Beds</h3>
+                        <p class="text-sm text-slate-600 mt-2">Comfortable adjustable reclining beds.</p>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button 
+  type="button"
+  onclick="prefillProduct('Patient Beds')"
+  class="w-full border border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 hover:border-red-300 group-hover:bg-red-600 group-hover:text-white group-hover:border-red-600 transition-all rounded-md h-10 px-4 py-2 text-sm font-medium">
+  Enquire Now
+</button>
+
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="bg-slate-900 hover:bg-slate-800 text-white rounded-md h-11 px-8 text-base font-medium">
+                    View Full Catalog
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="features" class="py-16 bg-slate-900 text-white">
+        <div class="container px-4 md:px-6 mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Why Choose Orthocare?</h2>
+                <div class="h-1 w-20 bg-red-600 mx-auto rounded-full mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-red-500/50 transition-colors">
+                    <div class="h-12 w-12 rounded-full bg-red-600/10 flex items-center justify-center mb-4 text-red-500">
+                        <i data-lucide="shield-check" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Certified Quality</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">All our equipment meets strict medical safety standards and certifications.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-red-500/50 transition-colors">
+                    <div class="h-12 w-12 rounded-full bg-red-600/10 flex items-center justify-center mb-4 text-red-500">
+                        <i data-lucide="award" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Affordable Pricing</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Premium medical equipment at competitive prices for our community.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-red-500/50 transition-colors">
+                    <div class="h-12 w-12 rounded-full bg-red-600/10 flex items-center justify-center mb-4 text-red-500">
+                        <i data-lucide="heart-handshake" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Expert Guidance</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Our team helps you choose the perfect equipment for your specific needs.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-red-500/50 transition-colors">
+                    <div class="h-12 w-12 rounded-full bg-red-600/10 flex items-center justify-center mb-4 text-red-500">
+                        <i data-lucide="truck" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Home Delivery</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Fast and reliable delivery service across Indirapuram and Ghaziabad.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-red-500/50 transition-colors">
+                    <div class="h-12 w-12 rounded-full bg-red-600/10 flex items-center justify-center mb-4 text-red-500">
+                        <i data-lucide="map-pin" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Local Store</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Visit our physical store to try products before you buy.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="flex flex-col items-center text-center p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-red-500/50 transition-colors">
+                    <div class="h-12 w-12 rounded-full bg-red-600/10 flex items-center justify-center mb-4 text-red-500">
+                        <i data-lucide="headphones" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Friendly Support</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Dedicated after-sales support and maintenance services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16 bg-slate-50">
+        <div class="container px-4 md:px-6 mx-auto">
+            <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-center mb-12">What Our Customers Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="rounded-xl border bg-white text-card-foreground shadow-sm">
+                    <div class="p-6">
+                        <div class="flex mb-4">
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                        </div>
+                        <p class="text-slate-600 mb-6 italic">"Excellent service! I bought a wheelchair for my father, and the team was very helpful in explaining the features. Delivery was prompt too."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">R</div>
+                            <div>
+                                <p class="font-semibold text-sm">Rajesh Kumar</p>
+                                <p class="text-xs text-slate-500">Indirapuram</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="rounded-xl border bg-white text-card-foreground shadow-sm">
+                    <div class="p-6">
+                        <div class="flex mb-4">
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                        </div>
+                        <p class="text-slate-600 mb-6 italic">"The quality of the walker I purchased is top-notch. It's very sturdy yet lightweight. Highly recommend Orthocare for medical needs."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">A</div>
+                            <div>
+                                <p class="font-semibold text-sm">Anita Sharma</p>
+                                <p class="text-xs text-slate-500">Vaishali</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="rounded-xl border bg-white text-card-foreground shadow-sm">
+                    <div class="p-6">
+                        <div class="flex mb-4">
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                        </div>
+                        <p class="text-slate-600 mb-6 italic">"As a physiotherapist, I often recommend Orthocare to my patients. They have a good range of products and reliable after-sales service."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="h-10 w-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">D</div>
+                            <div>
+                                <p class="font-semibold text-sm">Dr. Verma</p>
+                                <p class="text-xs text-slate-500">Ghaziabad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-slate-50 -z-10 hidden lg:block"></div>
+        
+        <div class="container px-4 md:px-6 mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Visit Our Store</h2>
+                        <p class="text-slate-600 text-lg">
+                            We are conveniently located in Indirapuram. Come visit us to try out our equipment and get expert advice.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-red-100 p-3 rounded-lg text-red-600 mt-1">
+                                <i data-lucide="map-pin" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Address</h3>
+                                <p class="text-slate-600">UG-18 Amrapali Green, Vaibhav Khand,</p>
+                                <p class="text-slate-600">Indirapuram, Ghaziabad, UP 201014</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="bg-red-100 p-3 rounded-lg text-red-600 mt-1">
+                                <i data-lucide="phone" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Phone</h3>
+                                <p class="text-slate-600">+91 8700586753</p>
+                                <p class="text-slate-600 text-sm mt-1">Mon-Sun: 11:30am - 8pm</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="bg-red-100 p-3 rounded-lg text-red-600 mt-1">
+                                <i data-lucide="mail" class="h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Email</h3>
+                                <p class="text-slate-600">orthocareup@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                   <div class="w-full rounded-2xl overflow-hidden shadow-lg">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d519.7893212175028!2d77.36436011081409!3d28.634624798643348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5de1e8b53d7%3A0x86316415d02999fe!2sOrtho%20Care-Adult%20Diapers%7C%20Walker%20Boot%20%7C%20Walkers%20%7C%20Wheelchairs%20%7C%20Shop%20In%20Indirapuram!5e1!3m2!1sen!2sin!4v1771565293001!5m2!1sen!2sin"
+        width="100%"
+        height="350"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+</div>                
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-100">
+                    <div class="space-y-2 mb-6">
+                        <h3 class="text-2xl font-bold">Send us a Message</h3>
+                        <p class="text-sm text-slate-500">Fill out the form below and we'll get back to you shortly.</p>
+                    </div>
+                    
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label for="first-name" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">First name</label>
+                                <input id="first-name" placeholder="First Name" required
+  minlength="2" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="last-name" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Last name</label>
+                                <input id="last-name" placeholder="Last Name" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="phone" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Phone Number</label>
+                            <input id="phone" placeholder="+91 9876543201" type="tel" required pattern="^(0|91)?[0-9]{10}$" maxlength="12" inputmode="numeric" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="requirement" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Your Requirement</label>
+                            <textarea id="requirement" placeholder="Describe your requirement..." class="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white h-12 text-base inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-300 py-12 border-t border-slate-800">
+        <div class="container px-4 md:px-6 mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="bg-red-600 p-1.5 rounded-lg">
+                            <i data-lucide="heart-pulse" class="h-5 w-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">Orthocare</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-xs mb-6">
+                        Providing premium quality orthopedic and mobility solutions to enhance the lives of our community. Trust, care, and comfort since 2010.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="hover:text-red-500 transition-colors"><i data-lucide="facebook" class="h-5 w-5"></i></a>
+                        <a href="#" class="hover:text-red-500 transition-colors"><i data-lucide="instagram" class="h-5 w-5"></i></a>
+                        <a href="#" class="hover:text-red-500 transition-colors"><i data-lucide="twitter" class="h-5 w-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">Our Products</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors">Why Choose Us</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Return Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 Orthocare. All Rights Reserved.</p>
+                <p>Designed for better living.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons & Mobile Menu -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+
+        // Smooth Scrolling for Anchors (handled by CSS scroll-behavior: smooth, but ensuring closing menu)
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+            // Close mobile menu if open
+            if (!mobileMenu.classList.contains('hidden')) {
+                toggleMenu();
+            }
+        }
+    </script>
+<div style="
+position: fixed;
+bottom: 20px;
+right: 20px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+z-index: 999;
+">
+
+  <!-- Call Button -->
+  <a href="tel:+918700586753"
+     style="
+     background-color: #e11d48;
+     color: white;
+     padding: 12px 16px;
+     border-radius: 50px;
+     font-weight: bold;
+     text-decoration: none;
+     box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+     text-align: center;">
+     Call Now
+  </a>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/918700586753?text=Hi%20I%20visited%20your%20website.%20I%20would%20like%20more%20details."
+     target="_blank"
+     style="
+     background-color: #25D366;
+     color: white;
+     padding: 12px 16px;
+     border-radius: 50px;
+     font-weight: bold;
+     text-decoration: none;
+     box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+     text-align: center;">
+     WhatsApp
+  </a>
+
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    var firstName = document.getElementById("first-name").value;
+    var phone = document.getElementById("phone").value;
+    var requirement = document.getElementById("requirement").value;
+
+    var message = "Hi, I visited your website.%0A%0A"
+                + "Name: " + firstName + "%0A"
+                + "Phone: " + phone + "%0A"
+                + "Requirement: " + requirement;
+
+    var whatsappNumber = "918700586753"; // Without + sign
+
+    var url = "https://wa.me/" + whatsappNumber + "?text=" + message;
+
+    window.open(url, "_blank");
+});
+</script>
+<script>
+document.getElementById("phone").addEventListener("input", function () {
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+</script><script>
+function prefillProduct(productName) {
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    var requirementField = document.getElementById("requirement");
+    requirementField.value = "Hello, I would like more details about your " + productName + ".";
+
+    document.getElementById("first-name").focus();
+}
+</script>
+
+<script>
+function prefillProduct(productName) {
+    // Smooth scroll to contact section
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    // Fill requirement field
+    var requirementField = document.getElementById("requirement");
+    requirementField.value = "Hello, I would like more details about your " + productName + ".";
+
+    // Focus on first name field
+    document.getElementById("first-name").focus();
+}
+</script>
+</body>
+</html>
